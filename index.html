@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="宅建一問一答">
+<title>宅建 一問一答</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app"><div class="wrap"><div class="card">読み込み中…</div></div></div>
+<noscript>このアプリはJavaScriptを使います。</noscript>
+<!-- 年度を足すときは data/ にファイルを置いて、ここに1行足します（sw.js の FILES にも足す）。令和3年度・令和2年度は10月と12月の2つ（R03_10/R03_12、R02_10/R02_12）。平成の年度はキーを H30 のように書く（キーの文字順で令和の年度より後ろ＝古い側に並ぶ） -->
+<script src="data/R08.js"></script>
+<script src="data/R07.js"></script>
+<script src="data/R06.js"></script>
+<script src="data/R05.js"></script>
+<script src="data/R04.js"></script>
+<script src="data/R03_12.js"></script>
+<script src="data/R03_10.js"></script>
+<script src="data/R02_12.js"></script>
+<script src="data/R02_10.js"></script>
+<script src="data/R01.js"></script>
+<script src="data/H30.js"></script>
+<script src="data/H29.js"></script>
+<script src="takken.js"></script>
+</body>
+</html>
