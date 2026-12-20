@@ -12,7 +12,7 @@
 // =========================================================================
 (function () {
   "use strict";
-  const VERSION = "1.4.0";
+  const VERSION = "1.4.1";
   const APP_ID = "takken-ichimon";
   const SCHEMA = 1;
   const KEY = (k) => `${APP_ID}:v1:${k}`;
@@ -155,6 +155,7 @@
   // ---------------------------------------------------------------------
   function renderHome() {
     S.session = null;
+    if (S.pendingReload) { location.reload(); return; }
     const all = poolFor("ALL");
     const st = statsFor(all);
     const scope = S.settings.scope;
@@ -529,7 +530,17 @@
     if (!ITEMS.length) { root().innerHTML = `<div class="wrap"><div class="card">問題データが読み込めませんでした。data フォルダを確認してください。</div></div>`; return; }
     renderHome();
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register("sw.js").catch(() => {});
+      // 新しい版が入ったら自動で読み直す（解いている途中なら、ホームに戻ったときに）
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (!hadController || S.reloading) return;
+        if (S.session) { S.pendingReload = true; return; }
+        S.reloading = true; location.reload();
+      });
+      navigator.serviceWorker.register("sw.js").then(reg => {
+        // アプリに戻ってきたときにも新しい版を確かめる
+        document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+      }).catch(() => {});
     }
   }
   // テスト用の窓口（画面の操作には使わない）
