@@ -97,3 +97,4 @@ header.bar .in{max-width:640px;margin:0 auto;display:flex;align-items:center;gap
 .shake{animation:shake .25s ease-in-out}
 .hidden{display:none!important}
 @media (min-width:600px){.stmt{font-size:19px}}
+.preorig{margin:10px 2px 0}

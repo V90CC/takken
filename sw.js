@@ -1,6 +1,6 @@
 // オフライン用の仕組み（Service Worker）。
 // ファイルを直したら CACHE の番号を1つ上げてください。古い保存分が入れ替わります。
-const CACHE = "takken-ichimon-v7";
+const CACHE = "takken-ichimon-v8";
 const FILES = [
   "./", "./index.html", "./app.css", "./takken.js", "./manifest.webmanifest",
   "./data/R08.js", "./data/R07.js", "./data/R06.js", "./data/R05.js", "./data/R04.js", "./data/R03_12.js", "./data/R03_10.js", "./data/R02_12.js", "./data/R02_10.js", "./data/R01.js", "./data/H30.js", "./data/H29.js",

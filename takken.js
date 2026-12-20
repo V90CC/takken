@@ -12,7 +12,7 @@
 // =========================================================================
 (function () {
   "use strict";
-  const VERSION = "1.3.1";
+  const VERSION = "1.4.0";
   const APP_ID = "takken-ichimon";
   const SCHEMA = 1;
   const KEY = (k) => `${APP_ID}:v1:${k}`;
@@ -46,7 +46,7 @@
     try { localStorage.setItem(key, JSON.stringify(value)); return true; }
     catch (e) { toast("保存できませんでした（端末の空き容量を確認してください）", true); return false; }
   }
-  const DEFAULT_SETTINGS = { sound: true, stat: false, autoExp: false, count: "all", scope: "ALL", year: "ALL" };
+  const DEFAULT_SETTINGS = { sound: true, stat: false, autoExp: false, preOrig: true, count: "all", scope: "ALL", year: "ALL" };
   const S = {
     settings: Object.assign({}, DEFAULT_SETTINGS, readJSON(KEY("settings")) || {}),
     history: readJSON(KEY("history")) || {},   // { 項目ID: {n:回数, c:正解数, last:1|0, t:最後に解いた時刻} }
@@ -265,6 +265,19 @@
     renderCard();
   }
 
+  // 答える前に見る元の問題（〇×・正解番号は出さない）
+  function preOrigHTML(it) {
+    const q = Q_BY_KEY[`${it.year}-${it.q}`];
+    if (!q) return "";
+    const opts = q.options.map(k => {
+      const o = ITEM_BY_ID[`${it.year}-${String(it.q).padStart(2, "0")}-${k}`];
+      return `<li class="${k === it.key ? "me" : ""}">${esc(k)}　${o ? esc(o.text) : ""}</li>`;
+    }).join("");
+    const choices = q.choices ? `<div style="margin-top:6px">選択肢：${q.choices.map((c, i) => `${i + 1}. ${esc(c)}`).join("　")}</div>` : "";
+    return `<details class="orig preorig"><summary>📄 元の問題（${esc(it.yearLabel.replace(/（.*）/, ""))} 問${it.q}）</summary>
+        <div style="margin-top:8px">${esc(q.stem)}</div><ol>${opts}</ol>${choices}</details>`;
+  }
+
   function renderCard() {
     const s = S.session;
     const it = ITEM_BY_ID[s.list[s.i]];
@@ -282,6 +295,7 @@
         <div class="stmt">${esc(it.text)}</div>
         <div class="judge">▶ ${esc(it.judge)}${h ? `　<span class="sub">（前回 ${h.last ? "〇正解" : "×不正解"}・${h.c}/${h.n}）</span>` : ""}</div>
       </div>
+      ${S.settings.preOrig ? preOrigHTML(it) : ""}
       <div class="answers">
         <button class="ans o" data-act="answer" data-v="1" aria-label="〇">〇</button>
         <button class="ans x" data-act="answer" data-v="0" aria-label="×">×</button>
@@ -396,6 +410,7 @@
       <div class="set-row"><span>🔊 効果音</span>${sw("sound")}</div>
       <div class="set-row"><span>📊 統計の問題（問48）も出す</span>${sw("stat")}</div>
       <div class="set-row"><span>💡 間違えたら解説を自動で開く</span>${sw("autoExp")}</div>
+      <div class="set-row"><span>📄 答える前に元の問題を出す（たたんだ状態）</span>${sw("preOrig")}</div>
       <div class="h2">学習記録</div>
       <p class="note">記録はこの端末の中だけに保存されます。機種変更やブラウザのデータ消去に備えて、ときどき書き出しておくと安心です。</p>
       <div class="grid2">
