@@ -12,7 +12,7 @@
 // =========================================================================
 (function () {
   "use strict";
-  const VERSION = "1.4.1";
+  const VERSION = "1.4.2";
   const APP_ID = "takken-ichimon";
   const SCHEMA = 1;
   const KEY = (k) => `${APP_ID}:v1:${k}`;
@@ -323,6 +323,7 @@
     document.querySelectorAll(".ans").forEach(b => {
       if (Number(b.dataset.v) === choice) b.classList.add("picked"); else b.classList.add("dim");
     });
+    const pre = document.querySelector(".preorig"); if (pre) pre.remove();
     if (!ok) document.getElementById("qcard").classList.add("shake");
     const truth = it.correct ? "〇" : "×";
     const phrase = it.judge === "正しい？" ? (it.correct ? "正しい記述です" : "誤った記述です")
@@ -355,7 +356,7 @@
       <div>${esc(it.exp)}</div>
       <div class="basis">根拠：${esc(it.basis)}</div>
       ${it.note ? `<div class="review">⚠ ${esc(it.note)}</div>` : ""}
-      ${q ? `<details class="orig"><summary>元の問題（${esc(it.yearLabel.replace(/（.*）/, ""))} 問${it.q}・公式正解 ${q.answer.join("又は")}${q.answerNow ? `、現行法では${q.answerNow.length ? q.answerNow.join("又は") : "正解が一つに決まらない"}` : ""}）</summary>
+      ${q ? `<details class="orig"><summary>📄 元の問題と各選択肢の〇×（${esc(it.yearLabel.replace(/（.*）/, ""))} 問${it.q}・公式正解 ${q.answer.join("又は")}${q.answerNow ? `、現行法では${q.answerNow.length ? q.answerNow.join("又は") : "正解が一つに決まらない"}` : ""}）</summary>
         <div style="margin-top:8px">${esc(q.stem)}</div>${optsHTML}${choicesHTML}</details>` : ""}
     </div>`;
     box.classList.remove("hidden");
